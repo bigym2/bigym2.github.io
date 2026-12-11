@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-12-11",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -637,6 +637,44 @@
      "cost": {
       "core": 155.7,
       "ext": 263.75
+     }
+    }
+   ]
+  },
+  {
+   "id": "astra63",
+   "name": "GPT-6.3 Astra",
+   "maker": "openai",
+   "harness": "Codex CLI 0.177.1",
+   "efforts": [
+    {
+     "effort": "max",
+     "tested": "2026-12-11",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 98.67,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 99.0,
+      "move_plate": 99.33,
+      "move_two_plates": 98.0,
+      "pick_box": 98.67,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 69.33,
+      "dishwasher_load_plates": 92.33,
+      "flip_cup": 98.67,
+      "flip_cutlery": 98.67,
+      "put_cups": 88.33,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 91.0,
+      "saucepan_to_hob": 96.33,
+      "stack_blocks": 99.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 133.95,
+      "ext": 244.17
      }
     }
    ]
