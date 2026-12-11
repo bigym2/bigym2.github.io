@@ -21,9 +21,14 @@ const tiles = [
 ].map((t) => ({ ...t, url: url(t.kind) })).filter((t) => t.url);
 // each clip rendered twice, over a light ground and over a dark one (public/media/hero/dark/)
 const clips = Object.fromEntries(['plate', 'cup', 'cupboard', 'blocks', 'reach', 'dishwasher', 'contact'].map((c) => [c, { light: media(`hero/${c}.mp4`), dark: media(`hero/dark/${c}.mp4`) }]));
+// the same clips pre-baked to the dither's input (public/media/hero/baked/, see src/lib/fx/prebaked.ts): the default
+// player, with no <video> at all, so in-app browsers that block video (QQ, WeChat) still get the film
+const names = ['plate', 'cup', 'cupboard', 'blocks', 'reach', 'dishwasher', 'contact'];
+const baked = Object.fromEntries(names.map((c) => [c, { light: media(`hero/baked/light/${c}.hdl`), dark: media(`hero/baked/dark/${c}.hdl`) }]));
+const posters = { light: media('hero/poster.jpg'), dark: media('hero/dark/poster.jpg') };
 ---
 <header class="hero" id="top">
-  <div class="stage" data-film data-clips={JSON.stringify(clips)}>
+  <div class="stage" data-film data-clips={JSON.stringify(clips)} data-baked={JSON.stringify(baked)} data-posters={JSON.stringify(posters)}>
     <video class="seqv" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="auto" aria-hidden="true"></video>
     <video class="seqv" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="auto" aria-hidden="true"></video>
     <canvas aria-hidden="true"></canvas>
@@ -54,11 +59,26 @@ const clips = Object.fromEntries(['plate', 'cup', 'cupboard', 'blocks', 'reach',
 
 <script>
   import { Sequence } from '../../lib/fx/sequence';
+  import { PrebakedSequence } from '../../lib/fx/prebaked';
   import { mountPanel } from '../../lib/fx/panel';
   const stage = document.querySelector<HTMLElement>('[data-film]')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isDark = () => document.documentElement.dataset.theme === 'dark';
-  const seq = new Sequence([...stage.querySelectorAll('video')], stage.querySelector('canvas')!, JSON.parse(stage.dataset.clips!), reduce, isDark());
+  // the pre-baked player by default; the live video path with ?hero=video, and under ?fx, whose panel retunes
+  // the effect beyond what the baked input covers
+  const params = new URLSearchParams(location.search);
+  const videos = [...stage.querySelectorAll('video')];
+  let seq: Sequence | PrebakedSequence;
+  if (params.get('hero') !== 'video' && !params.has('fx')) {
+    videos.forEach((v) => v.remove());
+    const pb = new PrebakedSequence(stage.querySelector('canvas')!, JSON.parse(stage.dataset.baked!), reduce, isDark());
+    pb.onError = () => {
+      const img = new Image();
+      img.src = JSON.parse(stage.dataset.posters!)[isDark() ? 'dark' : 'light'];
+      pb.layer.showStill(img);
+    };
+    seq = pb;
+  } else seq = new Sequence(videos, stage.querySelector('canvas')!, JSON.parse(stage.dataset.clips!), reduce, isDark());
   const layer = seq.layer;
   new MutationObserver(() => seq.setDark(isDark())).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   document.fonts?.ready.then(() => layer.request());

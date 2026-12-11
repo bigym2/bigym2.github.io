@@ -7,6 +7,15 @@ export type PaletteId = 'original' | 'meadow' | 'blue' | 'amber' | 'lavender' | 
 export interface FilterSettings { mask: number; palette: PaletteId; inkTone: InkTone; strength: number; size: number; spacing: number }
 export interface Settings { filter: Filter; ascii: FilterSettings; dither: FilterSettings }
 
+/** Pre-baked dither input (prebaked.ts): the luminance level at every sample point of a w x h grid covering the
+ *  whole frame, and for the 'original' palette two chroma planes at half that. The owner keeps them current and
+ *  calls draw() when the frame changes. */
+export interface Baked { w: number; h: number; lbits: number; l: Uint8Array; cbits: number; cb: Uint8Array | null; cr: Uint8Array | null; playing: boolean }
+type Source = HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | Baked | null;
+const isBaked = (s: Source): s is Baked => !!s && 'lbits' in s;
+/** Draw timings, for comparing the video and prebaked paths (layer.stats). */
+export interface DrawStats { first: number; draws: number; ms: number[] }
+
 export const RECOMMENDED: Record<Filter, FilterSettings> = {
   ascii: { mask: 90, palette: 'original', inkTone: 'shadows', strength: 100, size: 37, spacing: 0 },
   dither: { mask: 88, palette: 'original', inkTone: 'shadows', strength: 100, size: 15, spacing: 0 },
@@ -73,6 +82,10 @@ export class EffectLayer {
   private running: HTMLVideoElement | null = null;
   private visible = true;
   private bound = new WeakSet<HTMLVideoElement>();
+  private table: { key: string; t: Uint32Array; ground: number } | null = null;
+  private grid: { key: string; xs: Int32Array; ys: Int32Array } | null = null;
+  stats: DrawStats = { first: 0, draws: 0, ms: [] };
+  get isVisible() { return this.visible; }
   dark = false;
   /** The dark theme's veil colour, the page's own ground (oklch 0.165), as 'r,g,b'. */
   darkVeil = '13,15,16';
@@ -85,12 +98,12 @@ export class EffectLayer {
   private moving = false;
   private settling = false;
 
-  constructor(private canvas: HTMLCanvasElement, private source: HTMLImageElement | HTMLVideoElement, public settings: Settings) {
+  constructor(private canvas: HTMLCanvasElement, private source: Source, public settings: Settings) {
     this.ctx = canvas.getContext('2d')!;
     new ResizeObserver(() => this.request()).observe(canvas);
     new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.loop(); }).observe(canvas);
     if (source instanceof HTMLVideoElement) this.bind(source);
-    else if (!source.complete) source.addEventListener('load', () => this.request());
+    else if (source instanceof HTMLImageElement && !source.complete) source.addEventListener('load', () => this.request());
   }
 
   private bind(v: HTMLVideoElement) {
@@ -109,23 +122,32 @@ export class EffectLayer {
     this.draw();
   }
 
-  /** No video frames to draw (an in-app browser that won't load or autoplay video): dither this still until
-   *  the video catches up and setVideo() takes over again. */
-  showStill(img: HTMLImageElement) {
+  /** No video frames to draw (an in-app browser that won't load or autoplay video): dither this still, or a
+   *  canvas a script decoder paints into (its owner calls draw() per frame), until the video catches up and
+   *  setVideo() takes over again. */
+  showStill(img: HTMLImageElement | HTMLCanvasElement) {
     this.source = img;
     this.running = null;
-    if (img.complete && img.naturalWidth) this.request();
+    if (img instanceof HTMLCanvasElement || (img.complete && img.naturalWidth)) this.request();
     else img.addEventListener('load', () => { if (this.source === img) this.request(); }, { once: true });
   }
-  get showingStill() { return this.source instanceof HTMLImageElement; }
+  get showingStill() { return !(this.source instanceof HTMLVideoElement) && !isBaked(this.source); }
+
+  /** Paint from pre-baked levels instead of a media element; the owner calls draw() whenever they change. */
+  setBaked(b: Baked) {
+    this.source = b;
+    this.running = null;
+    this.draw();
+  }
+  private get still() { const v = this.source; return isBaked(v) ? !v.playing : !(v instanceof HTMLVideoElement) || v.paused; }
+  isSource(el: Element) { return this.source === el; }
 
   /** Pointer at (x, y) in box pixels; while it moves it flings the dither blocks near it. */
   pointer(x: number, y: number) {
     const p = this.ptr;
     if (p.on) { p.vx = 0.6 * p.vx + 0.4 * (x - p.x); p.vy = 0.6 * p.vy + 0.4 * (y - p.y); }
     p.x = x; p.y = y; p.on = true; p.fresh = 2;
-    const v = this.source;
-    if (!(v instanceof HTMLVideoElement) || v.paused) {  // keep drawing while particles fly over a still frame
+    if (this.still) {  // keep drawing while particles fly over a still frame
       if (this.settling) return;
       this.settling = true;
       const tick = () => { this.draw(); if (this.moving) requestAnimationFrame(tick); else this.settling = false; };
@@ -206,13 +228,134 @@ export class EffectLayer {
   }
 
   draw() {
+    const t0 = performance.now();
+    if (this.render()) {
+      const s = this.stats, t1 = performance.now();
+      if (!s.first) s.first = t1;
+      s.draws++; s.ms.push(t1 - t0);
+      if (s.ms.length > 600) s.ms.shift();
+    }
+  }
+
+  private mask(ctx: CanvasRenderingContext2D, bw: number, bh: number) {
+    const st = maskStops(this.settings[this.settings.filter].mask, this.dark), c = this.dark ? this.darkVeil : '255,255,255';
+    const g = ctx.createLinearGradient(0, 0, 0, bh);
+    g.addColorStop(0, `rgba(${c},${st[0]})`); g.addColorStop(0.42, `rgba(${c},${st[1]})`); g.addColorStop(1, `rgba(${c},${st[2]})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, bw, bh);
+  }
+
+  /** Cross-fade from the previous frame over 150 ms after a filter or palette change. */
+  private fade(W: number, H: number) {
+    const ctx = this.ctx, age = performance.now() - this.fadeFrom;
+    if (age < 150 && this.last.width) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1 - age / 150;
+      ctx.drawImage(this.last, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+      if (this.still) requestAnimationFrame(() => this.draw());
+    }
+  }
+
+  /** The dither's per-block outcome for every (Bayer threshold, level[, Cb, Cr]): the same palette lookup,
+   *  saturation push and 3-level rounding as the live path below, folded into one table per look. */
+  private lut(s0: FilterSettings, b: Baked) {
+    const orig = s0.palette === 'original';
+    const key = `${s0.palette}|${s0.strength}|${b.lbits}|${orig ? b.cbits : 0}`;
+    if (this.table?.key === key) return this.table;
+    const s = s0.strength / 100, levels = Math.max(2, Math.round(range(s0.strength, 8, 2)));
+    const blend = range(s0.strength, 0.32, 1), push = 1 + 0.06 + 0.18 * s, map = lut(s0.palette);
+    const nl = 1 << b.lbits, nc = orig ? 1 << b.cbits : 1, cstep = 1 << (8 - b.cbits), chalf = nc >> 1;
+    const t = new Uint32Array(16 * nl * nc * nc), c8 = (v: number) => Math.min(255, Math.max(0, Math.round(v)));
+    for (let l = 0; l < nl; l++) for (let u = 0; u < nc; u++) for (let v = 0; v < nc; v++) {
+      const Y = (l * 255) / (nl - 1);
+      let r: number, g: number, bb: number;
+      if (map) { const q = Math.round(Y) * 3; r = map[q]; g = map[q + 1]; bb = map[q + 2]; }
+      else {  // the clip's own colour back from YCbCr, clamped like a canvas read-back
+        const cb = (u - chalf) * cstep, cr = (v - chalf) * cstep;
+        r = c8(Y + 1.402 * cr); g = c8(Y - 0.344136 * cb - 0.714136 * cr); bb = c8(Y + 1.772 * cb);
+      }
+      const y = 0.299 * r + 0.587 * g + 0.114 * bb;
+      const rgb = [y + (r - y) * push, y + (g - y) * push, y + (bb - y) * push];
+      for (let k = 0; k < 16; k++) {
+        const th = (k + 0.5) / 16;
+        const o = rgb.map((c) => {
+          c = clamp(c, 0, 255);
+          const sc2 = (c / 255) * (levels - 1), fl = Math.floor(sc2);
+          return c + ((Math.min(levels - 1, fl + (sc2 - fl > th ? 1 : 0)) / (levels - 1)) * 255 - c) * blend;
+        });
+        t[((k * nl + l) * nc + u) * nc + v] = (255 << 24 | c8(o[2]) << 16 | c8(o[1]) << 8 | c8(o[0])) >>> 0;
+      }
+    }
+    return (this.table = { key, t, ground: 0 });
+  }
+
+  /** The dither from pre-baked levels: no video, no canvas read-back, no per-block arithmetic. Each block reads
+   *  its level (cover-fitted, nearest, like the live path's sampling canvas) and its Bayer cell, and takes its
+   *  colour from the look's table. Blocks, veil and pointer scatter are the live path's. */
+  private renderBaked(b: Baked) {
+    const box = this.canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return false;
+    const dpr = Math.min(devicePixelRatio || 1, 1.6, 2048 / Math.max(box.width, box.height));
+    const W = Math.round(box.width * dpr), H = Math.round(box.height * dpr);
+    if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
+    const s0 = this.settings.dither, bw = box.width, bh = box.height;
+    const pix = Math.max(2, Math.round(Math.min(range(s0.size, 2, 9), bw < 720 ? 7 : 9)));
+    const pat = Math.max(1, Math.round(range(s0.spacing, 1, 4)));
+    const gw = Math.ceil(bw / pix), gh = Math.ceil(bh / pix);
+    const gkey = `${bw}x${bh}|${pix}|${b.w}x${b.h}`;
+    if (this.grid?.key !== gkey) {  // which sample each block reads: the frame cover-fitted to the box
+      const sc = Math.max(bw / b.w, bh / b.h), ox = (bw - b.w * sc) / 2, oy = (bh - b.h * sc) / 2;
+      const xs = new Int32Array(gw), ys = new Int32Array(gh);
+      for (let i = 0; i < gw; i++) xs[i] = Math.min(b.w - 1, Math.max(0, Math.floor(((i + 0.5) * pix - ox) / sc)));
+      for (let j = 0; j < gh; j++) ys[j] = Math.min(b.h - 1, Math.max(0, Math.floor(((j + 0.5) * pix - oy) / sc)));
+      this.grid = { key: gkey, xs, ys };
+    }
+    const { xs, ys } = this.grid, { t } = this.lut(s0, b), L = b.l, bwid = b.w;
+    const orig = s0.palette === 'original' && !!b.cb && !!b.cr, nl = 1 << b.lbits;
+    if (this.small.width !== gw || this.small.height !== gh) { this.small.width = gw; this.small.height = gh; }
+    const sm = this.small.getContext('2d')!, out = sm.createImageData(gw, gh), o = out.data, o32 = new Uint32Array(o.buffer);
+    const cell = (i: number, j: number) => BAYER[Math.floor(j / pat) % 4][Math.floor(i / pat) % 4];
+    const idx = (k: number, x: number, y: number) => {
+      const l = L[y * bwid + x];
+      if (!orig) return k * nl + l;
+      const c = (y >> 1) * (bwid >> 1) + (x >> 1);
+      return (((k * nl + l) << b.cbits | b.cb![c]) << b.cbits) | b.cr![c];
+    };
+    if (orig) for (let j = 0, n = 0; j < gh; j++) { const y = ys[j]; for (let i = 0; i < gw; i++, n++) o32[n] = t[idx(cell(i, j), xs[i], y)]; }
+    else for (let j = 0, n = 0; j < gh; j++) {
+      const row = ys[j] * bwid, bay = BAYER[Math.floor(j / pat) % 4];
+      for (let i = 0; i < gw; i++, n++) o32[n] = t[(bay[Math.floor(i / pat) % 4] << b.lbits) + L[row + xs[i]]];
+    }
+    // the ground a flung block leaves behind: the colour at (3, 3), as the live path takes it
+    const gx = xs[Math.min(gw - 1, Math.floor(3 / pix))], gy = ys[Math.min(gh - 1, Math.floor(3 / pix))];
+    const groundAt = (i: number, j: number) => { const v = t[idx(cell(i, j), gx, gy)]; return [v & 255, (v >> 8) & 255, (v >> 16) & 255]; };
+    const flying = this.scatter(o, gw, gh, pix, groundAt);
+    sm.putImageData(out, 0, 0);
+    const ctx = this.ctx;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(this.small, 0, 0, gw * pix, gh * pix);
+    for (let f = 0; f < flying.length; f += 5) {
+      ctx.fillStyle = `rgb(${flying[f + 2] | 0},${flying[f + 3] | 0},${flying[f + 4] | 0})`;
+      ctx.fillRect(flying[f], flying[f + 1], pix, pix);
+    }
+    this.mask(ctx, bw, bh);
+    this.fade(W, H);
+    return true;
+  }
+
+  private render() {
     if (this.prepare) this.prepare();
     const src = this.source;
-    const sw = src instanceof HTMLVideoElement ? src.videoWidth : src.naturalWidth;
-    const sh = src instanceof HTMLVideoElement ? src.videoHeight : src.naturalHeight;
-    if (!sw || !sh) return;
+    if (!src) return false;
+    if (isBaked(src)) return this.renderBaked(src);
+    const sw = src instanceof HTMLVideoElement ? src.videoWidth : src instanceof HTMLCanvasElement ? src.width : src.naturalWidth;
+    const sh = src instanceof HTMLVideoElement ? src.videoHeight : src instanceof HTMLCanvasElement ? src.height : src.naturalHeight;
+    if (!sw || !sh) return false;
     const box = this.canvas.getBoundingClientRect();
-    if (!box.width || !box.height) return;
+    if (!box.width || !box.height) return false;
     const dpr = Math.min(devicePixelRatio || 1, 1.6, 2048 / Math.max(box.width, box.height));
     const W = Math.round(box.width * dpr), H = Math.round(box.height * dpr);
     if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
@@ -336,14 +479,7 @@ export class EffectLayer {
       }
       drawMask();
     }
-    // cross-fade from the previous frame over 150 ms after a filter or palette change
-    const age = performance.now() - this.fadeFrom;
-    if (age < 150 && this.last.width) {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.globalAlpha = 1 - age / 150;
-      ctx.drawImage(this.last, 0, 0, W, H);
-      ctx.globalAlpha = 1;
-      if (!(this.source instanceof HTMLVideoElement) || this.source.paused) requestAnimationFrame(() => this.draw());
-    }
+    this.fade(W, H);
+    return true;
   }
 }
