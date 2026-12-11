@@ -37,6 +37,35 @@ export class Sequence {
     this.front.addEventListener('loadeddata', () => { if (!this.paused) this.front.play().catch(() => {}); }, { once: true });
     const tick = () => { this.tick(); requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
+    this.rescue();
+  }
+
+  /** In-app browsers (QQ, WeChat and the like) often refuse to load or autoplay even muted inline video, which
+   *  leaves the canvas empty. If the first clip has no frame after a moment, dither a still of the Contact shot
+   *  instead, and start the film on the first touch or click (that gesture also unlocks the second element, so
+   *  later cuts may play it). Whichever video gets a frame takes the canvas back. */
+  private still: HTMLImageElement | null = null;
+  private stillUrl() { return this.url('contact').replace(/contact\.mp4$/, 'poster.jpg'); }  // beside the clips
+  private rescue() {
+    const take = (v: HTMLVideoElement) => () => { if (v === this.front && this.layer.showingStill) this.layer.setVideo(v); };
+    for (const v of [this.front, this.back]) { v.addEventListener('loadeddata', take(v)); v.addEventListener('playing', take(v)); }
+    setTimeout(() => {
+      if (this.front.readyState >= 2) return;
+      this.still = new Image();
+      this.still.src = this.stillUrl();
+      this.layer.showStill(this.still);
+    }, 1200);
+    const kick = () => {
+      off();
+      if (this.paused || (!this.front.paused && this.front.readyState >= 2)) return;  // autoplay worked: nothing to do
+      const b = this.back;
+      b.play().then(() => { if (b === this.back) b.pause(); }).catch(() => {});
+      if (this.front.readyState < 2) this.front.load();
+      this.front.play().catch(() => {});
+    };
+    const evs = ['touchstart', 'pointerdown', 'click'];
+    const off = () => evs.forEach((e) => removeEventListener(e, kick, true));
+    evs.forEach((e) => addEventListener(e, kick, { capture: true, passive: true }));
   }
 
   private round(k: number) {
@@ -78,6 +107,7 @@ export class Sequence {
     if (dark === this.dark) return;
     this.dark = dark;
     this.layer.dark = dark;
+    if (this.still && this.layer.showingStill) { this.still.src = this.stillUrl(); this.layer.showStill(this.still); }
     const f = this.front, t = f.currentTime;
     this.preroll = false;
     this.load(f, this.clip(), t);

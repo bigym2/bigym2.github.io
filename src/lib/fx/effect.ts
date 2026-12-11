@@ -109,6 +109,16 @@ export class EffectLayer {
     this.draw();
   }
 
+  /** No video frames to draw (an in-app browser that won't load or autoplay video): dither this still until
+   *  the video catches up and setVideo() takes over again. */
+  showStill(img: HTMLImageElement) {
+    this.source = img;
+    this.running = null;
+    if (img.complete && img.naturalWidth) this.request();
+    else img.addEventListener('load', () => { if (this.source === img) this.request(); }, { once: true });
+  }
+  get showingStill() { return this.source instanceof HTMLImageElement; }
+
   /** Pointer at (x, y) in box pixels; while it moves it flings the dither blocks near it. */
   pointer(x: number, y: number) {
     const p = this.ptr;
