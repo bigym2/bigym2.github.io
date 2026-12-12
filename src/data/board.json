@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -647,6 +647,126 @@
    "maker": "openai",
    "harness": "Codex CLI 0.177.1",
    "efforts": [
+    {
+     "effort": "low",
+     "tested": "2026-12-12",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 60.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 78.0,
+      "move_plate": 16.0,
+      "move_two_plates": 23.0,
+      "pick_box": 49.67,
+      "reach_target_dual": 99.67,
+      "reach_target_multi_modal": 97.33,
+      "dishwasher_load_cutlery": 11.67,
+      "dishwasher_load_plates": 26.67,
+      "flip_cup": 79.0,
+      "flip_cutlery": 23.0,
+      "put_cups": 26.33,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 65.33,
+      "saucepan_to_hob": 84.0,
+      "stack_blocks": 58.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 65.2,
+      "ext": 111.65
+     }
+    },
+    {
+     "effort": "medium",
+     "tested": "2026-12-12",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 90.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 97.0,
+      "move_plate": 81.33,
+      "move_two_plates": 86.0,
+      "pick_box": 60.0,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 22.67,
+      "dishwasher_load_plates": 41.0,
+      "flip_cup": 74.33,
+      "flip_cutlery": 66.67,
+      "put_cups": 40.0,
+      "reach_target_single": 99.67,
+      "sandwich_remove": 73.33,
+      "saucepan_to_hob": 57.33,
+      "stack_blocks": 81.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 70.46,
+      "ext": 127.53
+     }
+    },
+    {
+     "effort": "high",
+     "tested": "2026-12-11",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 98.33,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 99.33,
+      "move_plate": 98.33,
+      "move_two_plates": 93.33,
+      "pick_box": 91.67,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 67.0,
+      "dishwasher_load_plates": 60.0,
+      "flip_cup": 96.33,
+      "flip_cutlery": 95.67,
+      "put_cups": 71.0,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 89.33,
+      "saucepan_to_hob": 87.0,
+      "stack_blocks": 99.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 99.33,
+      "ext": 167.44
+     }
+    },
+    {
+     "effort": "xhigh",
+     "tested": "2026-12-11",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 99.33,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 99.0,
+      "move_two_plates": 96.0,
+      "pick_box": 75.0,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 54.0,
+      "dishwasher_load_plates": 84.33,
+      "flip_cup": 99.33,
+      "flip_cutlery": 100.0,
+      "put_cups": 91.67,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 86.0,
+      "saucepan_to_hob": 88.33,
+      "stack_blocks": 97.67,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 119.97,
+      "ext": 214.03
+     }
+    },
     {
      "effort": "max",
      "tested": "2026-12-11",
