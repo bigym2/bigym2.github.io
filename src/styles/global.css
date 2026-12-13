@@ -22,8 +22,8 @@
   --accent-wash: oklch(0.52 0.13 var(--hue) / 0.09);
   --bar: oklch(0.72 0.012 var(--hue));
   /* Agent charts: one colour per maker, as Artificial Analysis does (its creator colours, read from its page data
-     10-30): OpenAI #1f1f1f, Anthropic #cc785c, DeepSeek #2243e6, Kimi #047afe. Google takes violet #8e75b2 (Gemini's blue
-     would sit next to Kimi's). Models of one maker share the colour and are told apart by their names.
+     10-30): OpenAI #1f1f1f, Anthropic #cc785c, DeepSeek #2243e6, Kimi #047afe; Google #34a853, read 12-13. Models
+     of one maker share the colour and are told apart by their names.
      Dark mode: OpenAI turns light grey, the others are lifted to read on dark paper. */
   --series-astra: #1f1f1f;
   --series-sol: #1f1f1f;
@@ -39,7 +39,7 @@
   --series-fable52: #cc785c;
   --series-deepseek: #2243e6;
   --series-kimi: #047afe;
-  --series-neon4: #8e75b2;
+  --series-neon4: #34a853;
   /* Scenes of the task set, Okabe-Ito hues as in the paper's figures; the same in both themes. */
   --scene-reaching: #56b4e9;
   --scene-tabletop: #009e73;
@@ -95,7 +95,7 @@
   --series-fable52: #d98b70;
   --series-deepseek: #6f86ff;
   --series-kimi: #3d9bff;
-  --series-neon4: #b09ce0;
+  --series-neon4: #5cc47a;
   --media-edge: oklch(1 0 0 / 0.08);
   /* Official logo colours stay untouched; in dark mode they sit on a paper plate. */
   --plate: oklch(0.97 0.003 var(--hue));
