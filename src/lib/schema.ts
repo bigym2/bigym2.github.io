@@ -212,7 +212,7 @@ export const board = z.object({
   models: z.array(z.object({
     id: z.string(),
     name: z.string(),
-    maker: z.enum(['claude', 'openai', 'kimi', 'deepseek']),
+    maker: z.enum(['claude', 'openai', 'kimi', 'deepseek', 'google']),
     harness: z.string(),
     efforts: z.array(z.object({
       effort: z.enum(['low', 'medium', 'high', 'xhigh', 'max']),

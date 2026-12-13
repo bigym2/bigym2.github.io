@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -550,6 +550,66 @@
    "harness": "Codex CLI 0.166.0",
    "efforts": [
     {
+     "effort": "low",
+     "tested": "2026-12-13",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 83.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 36.0,
+      "move_two_plates": 23.33,
+      "pick_box": 78.0,
+      "reach_target_dual": 99.33,
+      "reach_target_multi_modal": 98.0,
+      "dishwasher_load_cutlery": 26.0,
+      "dishwasher_load_plates": 6.0,
+      "flip_cup": 80.0,
+      "flip_cutlery": 51.0,
+      "put_cups": 61.0,
+      "reach_target_single": 98.67,
+      "sandwich_remove": 19.33,
+      "saucepan_to_hob": 73.67,
+      "stack_blocks": 9.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 84.03,
+      "ext": 179.56
+     }
+    },
+    {
+     "effort": "medium",
+     "tested": "2026-12-12",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 80.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 68.67,
+      "move_two_plates": 45.0,
+      "pick_box": 40.67,
+      "reach_target_dual": 99.67,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 46.33,
+      "dishwasher_load_plates": 43.67,
+      "flip_cup": 98.67,
+      "flip_cutlery": 51.0,
+      "put_cups": 82.0,
+      "reach_target_single": 99.67,
+      "sandwich_remove": 79.33,
+      "saucepan_to_hob": 75.33,
+      "stack_blocks": 55.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 103.44,
+      "ext": 173.3
+     }
+    },
+    {
      "effort": "high",
      "tested": "2026-11-26",
      "per": {
@@ -931,6 +991,82 @@
      "cost": {
       "core": 17.28,
       "ext": 23.02
+     }
+    }
+   ]
+  },
+  {
+   "id": "fable52",
+   "name": "Claude Fable 5.2",
+   "maker": "claude",
+   "harness": "Claude Code 2.1.321",
+   "efforts": [
+    {
+     "effort": "max",
+     "tested": "2026-12-13",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 97.33,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 98.33,
+      "move_two_plates": 88.67,
+      "pick_box": 96.0,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 51.67,
+      "dishwasher_load_plates": 84.33,
+      "flip_cup": 96.67,
+      "flip_cutlery": 99.0,
+      "put_cups": 92.0,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 90.0,
+      "saucepan_to_hob": 99.0,
+      "stack_blocks": 97.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 2682.05,
+      "ext": 4385.31
+     }
+    }
+   ]
+  },
+  {
+   "id": "neon4",
+   "name": "Gemini 4 Neon",
+   "maker": "google",
+   "harness": "Antigravity CLI 1.5.29",
+   "efforts": [
+    {
+     "effort": "xhigh",
+     "tested": "2026-12-13",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 89.67,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 81.33,
+      "move_two_plates": 49.33,
+      "pick_box": 44.0,
+      "reach_target_dual": 98.67,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 24.67,
+      "dishwasher_load_plates": 14.0,
+      "flip_cup": 92.0,
+      "flip_cutlery": 63.0,
+      "put_cups": 54.67,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 11.33,
+      "saucepan_to_hob": 65.0,
+      "stack_blocks": 45.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 235.68,
+      "ext": 417.1
      }
     }
    ]

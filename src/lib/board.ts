@@ -77,7 +77,7 @@ export function chart(all: Row[]) {
   const ymax = Math.min(100, Math.ceil((Math.max(...rs.map((r) => r.top.score)) + 8) / 20) * 20);
   const X = (c: number) => L + (W - L - R) * (Math.log(c) - lx) / (hx - lx);
   const Y = (v: number) => T + (H - T - B) * (1 - v / ymax);
-  const xticks = [0.2, 0.5, 1, 2, 5, 10, 20, 50].filter((c) => c > lo && c < hi).map((c) => ({ x: X(c), label: `$${c}` }));
+  const xticks = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200].filter((c) => c > lo && c < hi).map((c) => ({ x: X(c), label: `$${c}` }));
   const yticks = Array.from({ length: ymax / 20 + 1 }, (_, i) => ({ y: Y(i * 20), label: `${i * 20}%` }));
   // every point says what it is under the pointer; on the chart itself a model is named once
   const dots = rs.flatMap((r) => r.points.map((p) => ({ id: r.id, x: X(p.cost), y: Y(p.score), hollow: false,
@@ -140,6 +140,8 @@ export function chart(all: Row[]) {
   const clear = (l: Label) => {
     const a = x0(l), b = a + l.w, top = l.ly - 11, bot = l.ly + 3;
     if (a < L || b > W - R || top < T - 6) return false;
+    // nor under the zoom buttons over the top right corner (12-13: Fable 5.2's name, alone at the right edge, sat there)
+    if (b > W - 130 && top < T + 12) return false;
     if (allDots.some((d) => d.x > a - 9 && d.x < b + 9 && d.y > top - 7 && d.y < bot + 7)) return false;
     // nor across any line, its own included (Opus's name sat on Astra's high-to-max line in the 20-task view; 11-26
     // GPT-6.1 Sol's on its own)
@@ -243,6 +245,7 @@ export function sceneColumns(v: View) {
 const LINES: Record<string, [string, string]> = {
   opus: ['Claude Opus', '5.5'], astra: ['GPT-6', 'Astra'], sol61: ['GPT-6.1', 'Sol'], sol56: ['GPT-5.6', 'Sol'], astra62: ['GPT-6.2', 'Astra'], astra63: ['GPT-6.3', 'Astra'], sol62: ['GPT-6.2', 'Sol'], sol: ['GPT-6', 'Sol'],
   terra: ['GPT-6.1', 'Terra'], kimi: ['Kimi', 'K3.1 Pro'], deepseek: ['DeepSeek', 'V4.1 Flash 1017'],
+  fable52: ['Claude Fable', '5.2'], neon4: ['Gemini 4', 'Neon'],
 };
 export function nameLines(id: string, name: string, kind = ''): [string, string] {
   if (LINES[id]) return LINES[id];
