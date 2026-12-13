@@ -6,7 +6,7 @@
 import { board, asset } from '../../lib/data';
 import { VIEWS, entries, sceneColumns, rows, missing, chart, CHART, nameLines } from '../../lib/board';
 import Dial from './Dial.astro';
-import { makerMarks, type Maker } from '../../lib/makerMarks';
+import { makerDefs, makerMarks, type Maker } from '../../lib/makerMarks';
 
 // the task set the board opens on: all 20 tasks (11-26, user; every agent but GPT-5.6 Sol has them now). The paper's
 // learned policies other than π0.5 have the 9 core tasks only, so they appear one click away, on "9 core".
@@ -22,6 +22,7 @@ const usd = (c: number) => (c < 10 ? `$${c.toFixed(2)}` : `$${c.toFixed(1)}`);
 const mark = (m: string) => makerMarks[m as Maker];
 ---
 <section class="board" id="board">
+  <svg class="defs" width="0" height="0" aria-hidden="true"><defs set:html={makerDefs} /></svg>
   <div class="wrap wide">
     <header class="head">
       <div>
@@ -55,7 +56,7 @@ const mark = (m: string) => makerMarks[m as Maker];
             <div class="names">
               {v.es.map((e) => (
                 <div class="nm">
-                  {e.maker ? <svg viewBox={mark(e.maker).box} aria-hidden="true"><path d={mark(e.maker).d} fill={mark(e.maker).fill} fill-rule="evenodd" /></svg>
+                  {e.maker ? <svg viewBox={mark(e.maker).box} aria-hidden="true"><path d={mark(e.maker).d} fill={mark(e.maker).fill} fill-rule="evenodd" />{(mark(e.maker).overlays ?? []).map((f) => <path d={mark(e.maker).d} fill={f} />)}</svg>
                     : e.id === 'pi05' ? <span class="mono"><img src={asset('/logos/makers/pi-mark-black.png')} alt="" class="on-light" /><img src={asset('/logos/makers/pi-mark-white.png')} alt="" class="on-dark" /></span>
                     : <span class="mono" aria-hidden="true" />}
                   <b>{nameLines(e.id, e.name, e.kind)[0]}{!e.learned && <><br />{nameLines(e.id, e.name)[1]}</>}</b>
@@ -462,6 +463,7 @@ const mark = (m: string) => makerMarks[m as Maker];
   .cost-chart { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .costwrap.zoomed .cost-chart { cursor: grab; }
   .cost-chart.panning { cursor: grabbing; }
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
   .zoombar { position: absolute; top: 0.25rem; right: 0.5rem; z-index: 1; display: flex; gap: 0.3rem; }
   .zoombar button { font: 600 13px/1 var(--sans); color: var(--ink-2); background: var(--paper); border: 1px solid var(--rule);
     border-radius: 6px; min-width: 2rem; padding: 0.35rem 0.55rem; cursor: pointer; }
