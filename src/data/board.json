@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -998,6 +998,44 @@
        "text": "Reach target (multi-modal): session 2 lost its connection to DeepSeek's API two minutes in and submitted nothing; it counts as 0. The model has been retired, so the session cannot be rerun."
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "ds1214",
+   "name": "DeepSeek V4.1 Flash (1214)",
+   "maker": "deepseek",
+   "harness": "DeepSeek CLI 0.3.0-rc.2",
+   "efforts": [
+    {
+     "effort": "max",
+     "tested": "2026-12-14",
+     "per": {
+      "dishwasher_close": 33.33,
+      "dishwasher_load_cups": 12.67,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 47.67,
+      "move_plate": 6.33,
+      "move_two_plates": 2.0,
+      "pick_box": 0.0,
+      "reach_target_dual": 34.33,
+      "reach_target_multi_modal": 96.33,
+      "dishwasher_load_cutlery": 1.33,
+      "dishwasher_load_plates": 2.67,
+      "flip_cup": 10.67,
+      "flip_cutlery": 0.0,
+      "put_cups": 0.0,
+      "reach_target_single": 96.67,
+      "sandwich_remove": 0.0,
+      "saucepan_to_hob": 0.0,
+      "stack_blocks": 0.0,
+      "wall_cupboard_close": 66.67,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 20.3,
+      "ext": 28.0
+     }
     }
    ]
   },
