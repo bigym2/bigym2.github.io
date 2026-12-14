@@ -975,7 +975,7 @@
       "move_two_plates": 0.0,
       "pick_box": 0.0,
       "reach_target_dual": 18.33,
-      "reach_target_multi_modal": 3.67,
+      "reach_target_multi_modal": 38.67,
       "dishwasher_load_cutlery": 0.0,
       "dishwasher_load_plates": 0.0,
       "flip_cup": 0.0,
@@ -991,7 +991,10 @@
      "cost": {
       "core": 17.28,
       "ext": 23.02
-     }
+     },
+     "notes": [
+      "Reach target (multi-modal): session 2 lost its connection to DeepSeek's API two minutes in and submitted nothing; it counts as 0. The model has been retired, so the session cannot be rerun."
+     ]
     }
    ]
   },

@@ -20,7 +20,7 @@ export const scenes = tasks.groups.map((g) => ({
 const ordered = scenes.flatMap((s) => s.tasks.map((t) => t.id));
 const inView = (v: View) => ordered.filter((t) => (v === 'all' ? true : v === 'core' ? core.has(t) : !core.has(t)));
 
-export interface Point { effort: string; score: number; cost: number | null; tested: string; per: Record<string, number> }
+export interface Point { effort: string; score: number; cost: number | null; tested: string; per: Record<string, number>; notes: string[] }
 export interface Row {
   id: string; name: string; maker: string; harness: string;
   points: Point[]; top: Point;
@@ -39,7 +39,7 @@ export function rows(v: View): Row[] {
       // No API price (GPT-6.2 Astra, 11-25): a score on the bars and in the table, no point on the cost chart.
       const cost = e.cost.core == null ? null
         : v === 'core' ? e.cost.core / nCore : v === 'ext' ? e.cost.ext! / nExt : (e.cost.core + e.cost.ext!) / (nCore + nExt);
-      points.push({ p: { effort: e.effort, score, cost, tested: e.tested, per: e.per }, per: e.per });
+      points.push({ p: { effort: e.effort, score, cost, tested: e.tested, per: e.per, notes: e.notes ?? [] }, per: e.per });
     }
     if (!points.length) continue;
     const top = points[points.length - 1];
@@ -211,6 +211,7 @@ const paperGen = results.generations.find((g) => !g.hidden)!;
 export interface Entry {
   id: string; name: string; maker: string | null; kind: string; harness: string; effort: string | null;
   score: number; cost: number | null; several: boolean; learned: boolean; values: { task: string; v: number }[];
+  notes: string[];  // shown only when the bar is clicked
 }
 /** One bar per model, at the highest effort it was run at in this view, best first, for the bar chart and the
  *  per-task table (11-06: the lower efforts are on the cost chart, joined to it by a line); the learned policies
@@ -219,7 +220,7 @@ export function entries(v: View): Entry[] {
   const ts = inView(v);
   const agents: Entry[] = rows(v).flatMap((r) => [r.top].map((p) => ({
     id: r.id, name: r.name, maker: r.maker, kind: 'Coding agent', harness: r.harness, effort: p.effort, score: p.score, cost: p.cost,
-    several: r.points.length > 1, learned: false, values: ts.map((t) => ({ task: t, v: p.per[t] })),
+    several: r.points.length > 1, learned: false, values: ts.map((t) => ({ task: t, v: p.per[t] })), notes: p.notes,
   })));
   // A learned policy joins a view when it has a number for every task in it: the paper's on the core tasks, and
   // board.learned_extended on the extended ones (π0.5 only, 11-06). The core view keeps the paper's mean as is.
@@ -230,7 +231,7 @@ export function entries(v: View): Entry[] {
     return {
       id: l.id, name: paperGen.methods.find((m) => m.id === l.id)!.label, maker: null, kind: l.kind, harness: '', effort: null,
       score: v === 'core' ? paperGen.mean[l.id]! : values.reduce((a, x) => a + x.v, 0) / values.length, cost: null, several: false,
-      learned: true, values,
+      learned: true, values, notes: [],
     };
   });
   return [...agents, ...learned].sort((a, b) => b.score - a.score);
