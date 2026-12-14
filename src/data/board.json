@@ -993,7 +993,10 @@
       "ext": 23.02
      },
      "notes": [
-      "Reach target (multi-modal): session 2 lost its connection to DeepSeek's API two minutes in and submitted nothing; it counts as 0. The model has been retired, so the session cannot be rerun."
+      {
+       "task": "reach_target_multi_modal",
+       "text": "Reach target (multi-modal): session 2 lost its connection to DeepSeek's API two minutes in and submitted nothing; it counts as 0. The model has been retired, so the session cannot be rerun."
+      }
      ]
     }
    ]

@@ -20,7 +20,7 @@ export const scenes = tasks.groups.map((g) => ({
 const ordered = scenes.flatMap((s) => s.tasks.map((t) => t.id));
 const inView = (v: View) => ordered.filter((t) => (v === 'all' ? true : v === 'core' ? core.has(t) : !core.has(t)));
 
-export interface Point { effort: string; score: number; cost: number | null; tested: string; per: Record<string, number>; notes: string[] }
+export interface Point { effort: string; score: number; cost: number | null; tested: string; per: Record<string, number>; notes: { task: string; text: string }[] }
 export interface Row {
   id: string; name: string; maker: string; harness: string;
   points: Point[]; top: Point;
@@ -220,7 +220,8 @@ export function entries(v: View): Entry[] {
   const ts = inView(v);
   const agents: Entry[] = rows(v).flatMap((r) => [r.top].map((p) => ({
     id: r.id, name: r.name, maker: r.maker, kind: 'Coding agent', harness: r.harness, effort: p.effort, score: p.score, cost: p.cost,
-    several: r.points.length > 1, learned: false, values: ts.map((t) => ({ task: t, v: p.per[t] })), notes: p.notes,
+    several: r.points.length > 1, learned: false, values: ts.map((t) => ({ task: t, v: p.per[t] })),
+    notes: p.notes.filter((n) => ts.includes(n.task)).map((n) => n.text),
   })));
   // A learned policy joins a view when it has a number for every task in it: the paper's on the core tasks, and
   // board.learned_extended on the extended ones (π0.5 only, 11-06). The core view keeps the paper's mean as is.

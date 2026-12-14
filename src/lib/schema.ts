@@ -219,8 +219,9 @@ export const board = z.object({
       tested: z.string(),
       per: z.record(z.string(), z.number()),
       cost: z.object({ core: z.number().nullable(), ext: z.number().nullable() }),
-      // what a reader should know about this run (a lost session, say), shown only when its bar is clicked
-      notes: z.array(z.string().trim().min(1)).min(1).optional(),
+      // what a reader should know about one task's score in this run (a lost session, say), shown only when its
+      // bar is clicked, and only in the task-set views that contain that task
+      notes: z.array(z.object({ task: z.string(), text: z.string().trim().min(1) })).min(1).optional(),
     })).min(1),
   })).min(1),
   // Learned policies run on the extended tasks after the paper (11-06: π0.5, the collaborator's single-task SFT):
