@@ -115,6 +115,7 @@ const mark = (m: string) => makerMarks[m as Maker];
 
         <h3>A score is a point on a cost curve</h3>
         <p class="sub">Mean success against what one session costs at list price, log scale. A model run at several efforts is one line through its points. Zoom with a pinch, ⌘/Ctrl and scroll, a double-click or the buttons; drag to move.</p>
+        <div class="costbox">
         <div class="scroll costwrap" data-costchart>
           <div class="zoombar">
             <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
@@ -152,7 +153,9 @@ const mark = (m: string) => makerMarks[m as Maker];
               <rect class="rb-x" height="18" rx="3" /><text class="rd-x" text-anchor="middle" />
             </g>
           </svg>
-          <div class="ctip" aria-hidden="true"><b><i></i><span class="n"></span></b><span class="e"></span></div>
+        </div>
+        {/* Outside the scroll box, which would clip it: near the top of the chart the card rises above it. */}
+        <div class="ctip" aria-hidden="true"><b><i></i><span class="n"></span></b><span class="e"></span></div>
         </div>
       </div>
     ))}
@@ -170,7 +173,7 @@ const mark = (m: string) => makerMarks[m as Maker];
   // its colour and the others fade to grey, dashed guides run from the point to both axes with its values read off
   // there, and a small card names the model and the effort.
   for (const wrap of document.querySelectorAll<HTMLElement>('[data-costchart]')) {
-    const svg = wrap.querySelector<SVGSVGElement>('svg')!, tip = wrap.querySelector<HTMLElement>('.ctip')!;
+    const svg = wrap.querySelector<SVGSVGElement>('svg')!, tip = wrap.parentElement!.querySelector<HTMLElement>('.ctip')!;
     const guide = svg.querySelector<SVGGElement>('.guide')!, x0 = +svg.dataset.x0!, axis = +svg.dataset.axis!;
     const q = <T extends Element>(c: string) => guide.querySelector<T>(c)!;
     const set = (el: Element, a: Record<string, number | string>) => { for (const k in a) el.setAttribute(k, String(a[k])); };
@@ -193,12 +196,13 @@ const mark = (m: string) => makerMarks[m as Maker];
       tip.querySelector('.n')!.textContent = d.name!;
       tip.querySelector('.e')!.textContent = `${d.effort![0].toUpperCase()}${d.effort!.slice(1)} effort`;
       const pt = g.querySelector('.pt')!.getBoundingClientRect(), box = wrap.getBoundingClientRect();
-      const px = pt.left + pt.width / 2 - box.left + wrap.scrollLeft, py = pt.top + pt.height / 2 - box.top;
-      tip.classList.toggle('flip', px + 230 > wrap.scrollLeft + box.width);
+      const px = pt.left + pt.width / 2 - box.left, py = pt.top + pt.height / 2 - box.top;
+      tip.classList.toggle('flip', px + 230 > box.width);
       tip.style.left = `${px}px`; tip.style.top = `${py}px`;
       tip.classList.add('on');
     };
     const hide = () => { wrap.classList.remove('hovering'); tip.classList.remove('on'); svg.querySelectorAll('.hit.cur').forEach((h) => h.classList.remove('cur')); };
+    wrap.addEventListener('scroll', hide, { passive: true });  // the card sits outside the scroll box and would not follow
     svg.querySelectorAll<SVGGElement>('.hit').forEach((g) => {
       g.addEventListener('pointerenter', () => { if (!drag) show(g); });
       g.addEventListener('pointerleave', hide);
@@ -534,6 +538,7 @@ const mark = (m: string) => makerMarks[m as Maker];
   .cost-chart .guide rect { fill: var(--paper); }
   .cost-chart .guide text { font-size: 12.5px; font-weight: 700; fill: var(--c); font-variant-numeric: tabular-nums; }
   .costwrap { position: relative; }
+  .costbox { position: relative; }
   .cost-chart { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .costwrap.zoomed .cost-chart { cursor: grab; }
   .cost-chart.panning { cursor: grabbing; }
