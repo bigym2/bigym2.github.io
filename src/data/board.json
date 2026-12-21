@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -36,7 +36,7 @@
    "id": "opus",
    "name": "Claude Opus 5.5",
    "maker": "claude",
-   "harness": "Claude Code 2.1.280",
+   "harness": "Claude Code 2.1.321",
    "efforts": [
     {
      "effort": "high",
@@ -66,6 +66,36 @@
      "cost": {
       "core": 392.81,
       "ext": 671.82
+     }
+    },
+    {
+     "effort": "max",
+     "tested": "2026-12-21",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 61.67,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 89.0,
+      "move_plate": 41.67,
+      "move_two_plates": 14.0,
+      "pick_box": 41.33,
+      "reach_target_dual": 98.67,
+      "reach_target_multi_modal": 99.67,
+      "dishwasher_load_cutlery": 8.67,
+      "dishwasher_load_plates": 46.67,
+      "flip_cup": 94.33,
+      "flip_cutlery": 86.0,
+      "put_cups": 35.0,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 23.0,
+      "saucepan_to_hob": 57.0,
+      "stack_blocks": 34.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 934.99,
+      "ext": 1454.52
      }
     }
    ]
