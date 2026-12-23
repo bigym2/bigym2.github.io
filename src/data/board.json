@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -471,6 +471,50 @@
    ]
   },
   {
+   "id": "kimi32flash",
+   "name": "Kimi K3.2 Flash (1218 preview)",
+   "maker": "kimi",
+   "harness": "Kimi Code 2.10.1",
+   "efforts": [
+    {
+     "effort": "max",
+     "tested": "2026-12-23",
+     "per": {
+      "dishwasher_close": 0.0,
+      "dishwasher_load_cups": 1.0,
+      "drawer_top_close": 74.0,
+      "drawer_top_open": 29.67,
+      "move_plate": 3.67,
+      "move_two_plates": 0.0,
+      "pick_box": 0.0,
+      "reach_target_dual": 6.0,
+      "reach_target_multi_modal": 43.67,
+      "dishwasher_load_cutlery": 0.0,
+      "dishwasher_load_plates": 0.0,
+      "flip_cup": 0.33,
+      "flip_cutlery": 0.0,
+      "put_cups": 0.0,
+      "reach_target_single": 99.33,
+      "sandwich_remove": 0.0,
+      "saucepan_to_hob": 0.0,
+      "stack_blocks": 0.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 0.0
+     },
+     "cost": {
+      "core": 76.0,
+      "ext": 213.06
+     },
+     "notes": [
+      {
+       "task": "dishwasher_load_plates",
+       "text": "Load plates: one of the three sessions was stopped by hand with 66 of its 101,000 steps left; the policy it had written is what was scored."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "kimi",
    "name": "Kimi K3.1 Pro",
    "maker": "kimi",
@@ -542,6 +586,44 @@
      "cost": {
       "core": 90.78,
       "ext": 98.09
+     }
+    }
+   ]
+  },
+  {
+   "id": "sonnet56",
+   "name": "Claude Sonnet 5.6",
+   "maker": "claude",
+   "harness": "Claude Code 2.1.354",
+   "efforts": [
+    {
+     "effort": "max",
+     "tested": "2026-12-23",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 99.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 99.0,
+      "move_two_plates": 93.67,
+      "pick_box": 83.33,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 35.67,
+      "dishwasher_load_plates": 89.67,
+      "flip_cup": 99.67,
+      "flip_cutlery": 98.67,
+      "put_cups": 86.0,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 79.67,
+      "saucepan_to_hob": 83.33,
+      "stack_blocks": 92.67,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 288.92,
+      "ext": 558.54
      }
     }
    ]

@@ -37,10 +37,12 @@
   --series-opus56: #cc785c;
   --series-haiku: #cc785c;
   --series-sonnet: #cc785c;
+  --series-sonnet56: #cc785c;
   --series-fable52: #cc785c;
   --series-deepseek: #2243e6;
   --series-ds1214: #2243e6;
   --series-kimi: #047afe;
+  --series-kimi32flash: #047afe;
   --series-neon4: #34a853;
   /* Scenes of the task set, Okabe-Ito hues as in the paper's figures; the same in both themes. */
   --scene-reaching: #56b4e9;
@@ -95,10 +97,12 @@
   --series-opus56: #d98b70;
   --series-haiku: #d98b70;
   --series-sonnet: #d98b70;
+  --series-sonnet56: #d98b70;
   --series-fable52: #d98b70;
   --series-deepseek: #6f86ff;
   --series-ds1214: #6f86ff;
   --series-kimi: #3d9bff;
+  --series-kimi32flash: #3d9bff;
   --series-neon4: #5cc47a;
   --media-edge: oklch(1 0 0 / 0.08);
   /* Official logo colours stay untouched; in dark mode they sit on a paper plate. */

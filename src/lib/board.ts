@@ -245,8 +245,8 @@ export function sceneColumns(v: View) {
 
 // Bar labels on two short lines: the model family, then its version.
 const LINES: Record<string, [string, string]> = {
-  opus56: ['Claude Opus', '5.6'], opus: ['Claude Opus', '5.5'], astra: ['GPT-6', 'Astra'], sol61: ['GPT-6.1', 'Sol'], sol56: ['GPT-5.6', 'Sol'], astra62: ['GPT-6.2', 'Astra'], astra63: ['GPT-6.3', 'Astra'], sol62: ['GPT-6.2', 'Sol'], sol: ['GPT-6', 'Sol'],
-  terra: ['GPT-6.1', 'Terra'], kimi: ['Kimi', 'K3.1 Pro'], deepseek: ['DeepSeek', 'V4.1 Flash 1017'], ds1214: ['DeepSeek', 'V4.1 Flash 1214'],
+  sonnet56: ['Claude Sonnet', '5.6'], opus56: ['Claude Opus', '5.6'], opus: ['Claude Opus', '5.5'], astra: ['GPT-6', 'Astra'], sol61: ['GPT-6.1', 'Sol'], sol56: ['GPT-5.6', 'Sol'], astra62: ['GPT-6.2', 'Astra'], astra63: ['GPT-6.3', 'Astra'], sol62: ['GPT-6.2', 'Sol'], sol: ['GPT-6', 'Sol'],
+  terra: ['GPT-6.1', 'Terra'], kimi: ['Kimi', 'K3.1 Pro'], kimi32flash: ['Kimi', 'K3.2 Flash 1218'], deepseek: ['DeepSeek', 'V4.1 Flash 1017'], ds1214: ['DeepSeek', 'V4.1 Flash 1214'],
   fable52: ['Claude Fable', '5.2'], neon4: ['Gemini 4', 'Neon'],
 };
 export function nameLines(id: string, name: string, kind = ''): [string, string] {
