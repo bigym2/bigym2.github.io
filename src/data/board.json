@@ -657,6 +657,36 @@
      }
     },
     {
+     "effort": "high",
+     "tested": "2026-12-23",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 72.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 85.67,
+      "move_two_plates": 88.67,
+      "pick_box": 89.0,
+      "reach_target_dual": 98.33,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 14.0,
+      "dishwasher_load_plates": 49.33,
+      "flip_cup": 92.33,
+      "flip_cutlery": 95.33,
+      "put_cups": 6.33,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 34.67,
+      "saucepan_to_hob": 61.67,
+      "stack_blocks": 76.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 98.94,
+      "ext": 224.08
+     }
+    },
+    {
      "effort": "xhigh",
      "tested": "2026-12-24",
      "per": {
