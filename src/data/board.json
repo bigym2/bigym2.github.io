@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -596,6 +596,102 @@
    "maker": "claude",
    "harness": "Claude Code 2.1.354",
    "efforts": [
+    {
+     "effort": "low",
+     "tested": "2026-12-23",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 67.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 92.33,
+      "move_plate": 74.33,
+      "move_two_plates": 3.0,
+      "pick_box": 22.0,
+      "reach_target_dual": 90.33,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 3.67,
+      "dishwasher_load_plates": 6.0,
+      "flip_cup": 89.33,
+      "flip_cutlery": 49.0,
+      "put_cups": 4.33,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 46.0,
+      "saucepan_to_hob": 50.33,
+      "stack_blocks": 55.67,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 56.77,
+      "ext": 102.3
+     }
+    },
+    {
+     "effort": "medium",
+     "tested": "2026-12-24",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 85.67,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 98.33,
+      "move_plate": 50.33,
+      "move_two_plates": 47.33,
+      "pick_box": 42.0,
+      "reach_target_dual": 90.33,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 6.0,
+      "dishwasher_load_plates": 32.33,
+      "flip_cup": 92.0,
+      "flip_cutlery": 59.67,
+      "put_cups": 27.0,
+      "reach_target_single": 98.67,
+      "sandwich_remove": 23.67,
+      "saucepan_to_hob": 44.33,
+      "stack_blocks": 35.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 66.67
+     },
+     "cost": {
+      "core": 77.73,
+      "ext": 137.83
+     }
+    },
+    {
+     "effort": "xhigh",
+     "tested": "2026-12-24",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 90.33,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 97.0,
+      "move_two_plates": 97.67,
+      "pick_box": 54.0,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 24.67,
+      "dishwasher_load_plates": 63.33,
+      "flip_cup": 99.33,
+      "flip_cutlery": 94.0,
+      "put_cups": 67.33,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 57.0,
+      "saucepan_to_hob": 51.0,
+      "stack_blocks": 94.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 147.31,
+      "ext": 279.87
+     },
+     "notes": [
+      {
+       "task": "saucepan_to_hob",
+       "text": "Saucepan to hob, xhigh: the program submitted in session 3 crashed during scoring, after 17 successes in 35 episodes; it counts as 0."
+      }
+     ]
+    },
     {
      "effort": "max",
      "tested": "2026-12-23",
