@@ -1492,6 +1492,96 @@
    "harness": "Antigravity CLI 1.5.29",
    "efforts": [
     {
+     "effort": "low",
+     "tested": "2026-12-25",
+     "per": {
+      "dishwasher_close": 66.67,
+      "dishwasher_load_cups": 0.67,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 86.0,
+      "move_plate": 4.67,
+      "move_two_plates": 3.33,
+      "pick_box": 20.0,
+      "reach_target_dual": 27.67,
+      "reach_target_multi_modal": 80.0,
+      "dishwasher_load_cutlery": 0.0,
+      "dishwasher_load_plates": 3.33,
+      "flip_cup": 29.0,
+      "flip_cutlery": 0.33,
+      "put_cups": 0.33,
+      "reach_target_single": 78.0,
+      "sandwich_remove": 0.33,
+      "saucepan_to_hob": 11.67,
+      "stack_blocks": 0.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 69.4,
+      "ext": 116.62
+     }
+    },
+    {
+     "effort": "medium",
+     "tested": "2026-12-25",
+     "per": {
+      "dishwasher_close": 66.67,
+      "dishwasher_load_cups": 57.67,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 92.0,
+      "move_plate": 10.33,
+      "move_two_plates": 2.33,
+      "pick_box": 27.0,
+      "reach_target_dual": 92.33,
+      "reach_target_multi_modal": 98.33,
+      "dishwasher_load_cutlery": 4.67,
+      "dishwasher_load_plates": 5.33,
+      "flip_cup": 55.33,
+      "flip_cutlery": 22.67,
+      "put_cups": 8.0,
+      "reach_target_single": 83.0,
+      "sandwich_remove": 52.0,
+      "saucepan_to_hob": 42.33,
+      "stack_blocks": 22.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 123.59,
+      "ext": 184.09
+     }
+    },
+    {
+     "effort": "high",
+     "tested": "2026-12-25",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 52.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 94.33,
+      "move_plate": 43.0,
+      "move_two_plates": 26.0,
+      "pick_box": 32.0,
+      "reach_target_dual": 96.67,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 10.0,
+      "dishwasher_load_plates": 12.67,
+      "flip_cup": 88.33,
+      "flip_cutlery": 43.67,
+      "put_cups": 0.0,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 37.33,
+      "saucepan_to_hob": 64.33,
+      "stack_blocks": 2.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 180.57,
+      "ext": 265.13
+     }
+    },
+    {
      "effort": "xhigh",
      "tested": "2026-12-13",
      "per": {
