@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -38,6 +38,138 @@
    "maker": "claude",
    "harness": "Claude Code 2.1.354",
    "efforts": [
+    {
+     "effort": "low",
+     "tested": "2026-12-24",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 96.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 94.0,
+      "move_two_plates": 64.33,
+      "pick_box": 93.33,
+      "reach_target_dual": 96.33,
+      "reach_target_multi_modal": 99.33,
+      "dishwasher_load_cutlery": 14.0,
+      "dishwasher_load_plates": 66.67,
+      "flip_cup": 99.33,
+      "flip_cutlery": 99.33,
+      "put_cups": 75.67,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 43.33,
+      "saucepan_to_hob": 95.33,
+      "stack_blocks": 98.0,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 87.17,
+      "ext": 192.31
+     },
+     "notes": [
+      {
+       "task": "sandwich_remove",
+       "text": "Sandwich remove, low: the program submitted in session 1 crashed during scoring, after 57 successes in 67 episodes; it counts as 0."
+      }
+     ]
+    },
+    {
+     "effort": "medium",
+     "tested": "2026-12-24",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 98.33,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 99.33,
+      "move_two_plates": 91.33,
+      "pick_box": 88.67,
+      "reach_target_dual": 99.67,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 46.33,
+      "dishwasher_load_plates": 75.0,
+      "flip_cup": 99.0,
+      "flip_cutlery": 98.0,
+      "put_cups": 50.0,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 87.0,
+      "saucepan_to_hob": 90.67,
+      "stack_blocks": 98.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 93.81,
+      "ext": 192.76
+     }
+    },
+    {
+     "effort": "high",
+     "tested": "2026-12-24",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 98.33,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 98.33,
+      "move_two_plates": 96.67,
+      "pick_box": 82.67,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 35.33,
+      "dishwasher_load_plates": 87.33,
+      "flip_cup": 96.67,
+      "flip_cutlery": 98.0,
+      "put_cups": 64.33,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 91.0,
+      "saucepan_to_hob": 90.33,
+      "stack_blocks": 96.33,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 120.81,
+      "ext": 243.71
+     }
+    },
+    {
+     "effort": "xhigh",
+     "tested": "2026-12-24",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 100.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 99.0,
+      "move_two_plates": 98.0,
+      "pick_box": 96.67,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 64.0,
+      "dishwasher_load_plates": 98.0,
+      "flip_cup": 65.33,
+      "flip_cutlery": 97.67,
+      "put_cups": 95.0,
+      "reach_target_single": 100.0,
+      "sandwich_remove": 85.0,
+      "saucepan_to_hob": 93.67,
+      "stack_blocks": 98.67,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 136.81,
+      "ext": 334.57
+     },
+     "notes": [
+      {
+       "task": "flip_cup",
+       "text": "Flip cup, xhigh: the program submitted in session 1 crashed during scoring, after 67 successes in 67 episodes; it counts as 0."
+      }
+     ]
+    },
     {
      "effort": "max",
      "tested": "2026-12-22",
