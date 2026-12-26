@@ -177,6 +177,11 @@ export function chart(all: Row[]) {
       { id: r.id, text: r.name, w, anchor: 'end', lx: left, ly: y + 21 },
       { id: r.id, text: r.name, w, anchor: 'start', lx: right, ly: y - 12 },
       { id: r.id, text: r.name, w, anchor: 'end', lx: left, ly: y - 12 },
+      // a dot almost on another model's line (12-26: Gemini Helium on Gemini 4 Neon's): off to the side, a little farther
+      ...[24, 32].flatMap((d): Label[] => [
+        { id: r.id, text: r.name, w, anchor: 'start', lx: x + 2, ly: y + d },
+        { id: r.id, text: r.name, w, anchor: 'end', lx: x - 2, ly: y - d + 9 },
+      ]),
     ];
     labels.push(tries.find(clear) ?? (x + 12 + w > W - R ? tries[3] : tries[0]));
   }
@@ -247,7 +252,7 @@ export function sceneColumns(v: View) {
 const LINES: Record<string, [string, string]> = {
   sonnet56: ['Claude Sonnet', '5.6'], opus56: ['Claude Opus', '5.6'], opus: ['Claude Opus', '5.5'], astra: ['GPT-6', 'Astra'], sol61: ['GPT-6.1', 'Sol'], sol56: ['GPT-5.6', 'Sol'], astra62: ['GPT-6.2', 'Astra'], astra63: ['GPT-6.3', 'Astra'], sol62: ['GPT-6.2', 'Sol'], sol: ['GPT-6', 'Sol'],
   terra: ['GPT-6.1', 'Terra'], kimi: ['Kimi', 'K3.1 Pro'], kimi32flash: ['Kimi', 'K3.2 Flash 1218'], deepseek: ['DeepSeek', 'V4.1 Flash 1017'], ds1214: ['DeepSeek', 'V4.1 Flash 1214'],
-  fable52: ['Claude Fable', '5.2'], neon4: ['Gemini 4', 'Neon'],
+  fable52: ['Claude Fable', '5.2'], neon4: ['Gemini 4', 'Neon'], helium: ['Gemini', 'Helium'],
 };
 export function nameLines(id: string, name: string, kind = ''): [string, string] {
   if (LINES[id]) return LINES[id];

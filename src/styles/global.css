@@ -44,6 +44,7 @@
   --series-kimi: #047afe;
   --series-kimi32flash: #047afe;
   --series-neon4: #34a853;
+  --series-helium: #34a853;
   /* Scenes of the task set, Okabe-Ito hues as in the paper's figures; the same in both themes. */
   --scene-reaching: #56b4e9;
   --scene-tabletop: #009e73;
@@ -104,6 +105,7 @@
   --series-kimi: #3d9bff;
   --series-kimi32flash: #3d9bff;
   --series-neon4: #5cc47a;
+  --series-helium: #5cc47a;
   --media-edge: oklch(1 0 0 / 0.08);
   /* Official logo colours stay untouched; in dark mode they sit on a paper plate. */
   --plate: oklch(0.97 0.003 var(--hue));

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "sessions_per_task": 3,
  "budget_steps": 101000,
  "core": [
@@ -1609,6 +1609,44 @@
      "cost": {
       "core": 235.68,
       "ext": 417.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "helium",
+   "name": "Gemini Helium",
+   "maker": "google",
+   "harness": "Antigravity CLI 1.5.29",
+   "efforts": [
+    {
+     "effort": "xhigh",
+     "tested": "2026-12-25",
+     "per": {
+      "dishwasher_close": 100.0,
+      "dishwasher_load_cups": 42.0,
+      "drawer_top_close": 100.0,
+      "drawer_top_open": 100.0,
+      "move_plate": 2.33,
+      "move_two_plates": 4.33,
+      "pick_box": 34.0,
+      "reach_target_dual": 100.0,
+      "reach_target_multi_modal": 100.0,
+      "dishwasher_load_cutlery": 12.33,
+      "dishwasher_load_plates": 13.67,
+      "flip_cup": 80.67,
+      "flip_cutlery": 10.33,
+      "put_cups": 5.0,
+      "reach_target_single": 99.33,
+      "sandwich_remove": 24.67,
+      "saucepan_to_hob": 77.33,
+      "stack_blocks": 34.67,
+      "wall_cupboard_close": 100.0,
+      "wall_cupboard_open": 100.0
+     },
+     "cost": {
+      "core": 139.76,
+      "ext": 229.59
      }
     }
    ]
